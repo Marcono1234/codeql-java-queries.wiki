@@ -23,3 +23,5 @@ Could cause deadlock when parent Java process waits for child process to finish 
   - Error stream is neither redirected using `redirectError` or `redirectErrorStream​`, nor obtained from created `Process`
   - Input stream is neither redirected using `redirectInput` nor obtained from created `Process`
 - Consider `ProcessBuilder` and `Runtime` methods for starting process
+
+See also https://github.com/github/codeql/pull/5597/files for how this could be modelled with dataflow and the predicate `isAdditionalFlowStep`.
