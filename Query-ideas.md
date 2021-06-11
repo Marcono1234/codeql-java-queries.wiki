@@ -25,3 +25,15 @@ Could cause deadlock when parent Java process waits for child process to finish 
 - Consider `ProcessBuilder` and `Runtime` methods for starting process
 
 See also https://github.com/github/codeql/pull/5597/files for how this could be modelled with dataflow and the predicate `isAdditionalFlowStep`.
+
+### Worker `Thread` not started as daemon
+Thread would then prevent JVM exit.
+
+- `Thread` which has lambda, method reference or `Runnable` implementation which looks like infinite loop (at first check for any loop other than `EnhancedForLoop`)
+- `setDaemon(true)` is not called on thread. This would not be a problem if the parent thread is a daemon, but relying on this is error-prone.
+
+### `ExecutorService` not being shut down
+Unless a custom `ThreadFactory` is used (which might create daemon threads), not shutting down an executor service will either prevent JVM exit or unnecessary delay it (for `Executors.newCachedThreadPool()` would have to wait until they are terminated after idle time).
+
+- Only detect executor services created with [`Executors`](https://docs.oracle.com/en/java/javase/16/docs/api/java.base/java/util/concurrent/Executors.html) methods
+- Ignore if custom `ThreadFactory` is used
