@@ -22,6 +22,7 @@ Could cause deadlock when parent Java process waits for child process to finish 
   - Output stream is neither redirected using `ProcessBuilder.redirectOutput` nor obtained from created `Process`
   - Error stream is neither redirected using `redirectError` or `redirectErrorStream​`, nor obtained from created `Process`
   - Input stream is neither redirected using `redirectInput` nor obtained from created `Process`
+  - Also consider new `Process` Reader and Writer methods, see [JDK-8191441](https://bugs.openjdk.java.net/browse/JDK-8191441)
 - Consider `ProcessBuilder` and `Runtime` methods for starting process
 
 See also https://github.com/github/codeql/pull/5597/files for how this could be modelled with dataflow and the predicate `isAdditionalFlowStep`.
